@@ -42,3 +42,12 @@ This isn't quite the same behavior, though.
 ### References
 
 * http://stackoverflow.com/questions/13334975/undefined-method-call-for-silencesymbol-error
+
+## Undefined method: `update_details`
+
+> NoMethodError: undefined method `update_details' for #<ActionView::LookupContext:0x007ff0bea09dd8>
+
+### Solution
+
+Upgrade prototype-rails to ~> 3.2.1.
+
