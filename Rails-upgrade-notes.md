@@ -57,7 +57,7 @@ Upgrade prototype-rails to ~> 3.2.1.
 
 ### Solution
 
-Dont use array mutating methods directly on ActiveRecord relations. If needed, convert them to arrays first (`.to_a`)
+Dont use array mutating methods directly on ActiveRecord relations, as they are not allowed anymore. This also includes `map!`, `delete_if`, `compact` and similar methods. If needed, convert them to arrays first (`.to_a`)
 
 ### References
 
