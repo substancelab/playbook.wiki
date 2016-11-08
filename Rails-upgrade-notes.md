@@ -53,7 +53,7 @@ Upgrade prototype-rails to ~> 3.2.1.
 
 # 4.0 → 4.1
 
-## undefined method `shift` (for ActiveRecord::Relation)
+## Undefined method `shift` (for ActiveRecord::Relation)
 
 ### Solution
 
