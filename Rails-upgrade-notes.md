@@ -51,3 +51,15 @@ This isn't quite the same behavior, though.
 
 Upgrade prototype-rails to ~> 3.2.1.
 
+# 4.0 → 4.1
+
+## undefined method `shift` (for ActiveRecord::Relation)
+
+### Solution
+
+Dont use array mutating methods directly on ActiveRecord relations. If needed, convert them to arrays first (`.to_a`)
+
+### References
+
+http://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-0-to-rails-4-1
+
