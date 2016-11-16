@@ -1,5 +1,14 @@
 # 4.2 → 5.0
 
+## Undefined method (for ActiveRecord_AssociationRelation)
+
+> undefined method `to_sentence' for #<Index::ActiveRecord_AssociationRelation:0x007fbf5712a930>
+
+Looks like Associations no longer are Arrays, and/or `to_sentence` is no longer mixed into AssociationRelation. The simple solution is to simple convert the relation to an array:
+
+    virtual_portfolio.indices.display_order.to_a.to_sentence
+
+
 ## Attempting to generate a URL from non-sanitized request parameters!
 
 > Attempting to generate a URL from non-sanitized request parameters! An attacker can inject malicious data into the generated URL, such as changing the host. Whitelist and sanitize passed parameters to be secure.
