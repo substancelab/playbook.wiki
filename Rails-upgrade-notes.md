@@ -1,3 +1,17 @@
+# 4.0 → 4.1
+
+## Undefined method `shift` (for ActiveRecord::Relation)
+
+> undefined method `shift' for #<Movie::ActiveRecord_AssociationRelation:0x00000114e49e30>
+
+### Solution
+
+Dont use array mutating methods directly on ActiveRecord relations, as they are not allowed anymore. This also includes `map!`, `delete_if`, `compact!` and similar methods. If needed, convert them to arrays first (`.to_a`)
+
+### References
+
+* http://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-0-to-rails-4-1
+
 # 3.1 → 3.2
 
 ## MySQL: Specified key was too long
@@ -50,18 +64,3 @@ This isn't quite the same behavior, though.
 ### Solution
 
 Upgrade prototype-rails to ~> 3.2.1.
-
-# 4.0 → 4.1
-
-## Undefined method `shift` (for ActiveRecord::Relation)
-
-> undefined method `shift' for #<Movie::ActiveRecord_AssociationRelation:0x00000114e49e30>
-
-### Solution
-
-Dont use array mutating methods directly on ActiveRecord relations, as they are not allowed anymore. This also includes `map!`, `delete_if`, `compact!` and similar methods. If needed, convert them to arrays first (`.to_a`)
-
-### References
-
-* http://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-0-to-rails-4-1
-
