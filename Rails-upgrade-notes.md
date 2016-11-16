@@ -1,3 +1,24 @@
+# 4.2 → 5.0
+
+## Attempting to generate a URL from non-sanitized request parameters!
+
+> Attempting to generate a URL from non-sanitized request parameters! An attacker can inject malicious data into the generated URL, such as changing the host. Whitelist and sanitize passed parameters to be secure.
+
+### Solution
+
+Dont pass `params` directly to a URL builder, for example in:
+
+    = simple_form_for :timeframe, :url => params do |form|
+
+Instead, be explicit about the params you actually allow, for example:
+
+    = simple_form_for :timeframe, :url => params.permit(:controller, :action) do |form|
+
+### References
+
+* http://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-0-to-rails-4-1
+
+
 # 4.0 → 4.1
 
 ## Undefined method `shift` (for ActiveRecord::Relation)
