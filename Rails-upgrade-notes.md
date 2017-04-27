@@ -94,3 +94,14 @@ This isn't quite the same behavior, though.
 ### Solution
 
 Upgrade prototype-rails to ~> 3.2.1.
+
+
+# 2.x → 3.x
+
+* sendmail, exim doesn't work: https://github.com/gitlabhq/gitlabhq/issues/4866
+
+* Rename all `Mailer.deliver_foo` to `Mailer.foo.deliver`
+* Rename mail templates with `foo.erb` to match their actual content type, i.e. `foo.html.erb` or `foo.text.erb`.
+* Change `@body["foo"] = "bar"` to `@foo = "bar"` in mailers
+* Remove all `default_scope`s with :order - they will override all order clauses
+
