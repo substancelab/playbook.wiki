@@ -1,3 +1,34 @@
+# 5.0 → 5.1
+
+## `has_many :through` associations needs to be defined after their source association
+
+Doesn't work:
+
+    has_many :tires, :through => :wheels
+    has_many :wheels
+
+It fails with a a
+
+> ActiveRecord::HasManyThroughOrderError: Cannot have a has_many :through association 'Ticker#indices' which goes through 'Ticker#index_components' before the through association is defined.
+
+Works:
+
+    has_many :wheels
+    has_many :tires, :through => :wheels
+
+## `render :text` is now `render :plain`
+
+Doesn't work:
+
+    render :text => "OK"
+
+The above likely causes `ActionView::MissingTemplate` as ActionView doesn't realise it has rendered and thus continues the rendering process and looks for a template.
+
+Works:
+
+    render :plain => "OK"
+
+
 # 4.2 → 5.0
 
 ## Undefined method (for ActiveRecord_AssociationRelation)
