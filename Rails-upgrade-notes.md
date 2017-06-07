@@ -1,8 +1,10 @@
 # 5.0 → 5.1
 
-## `has_many :through` associations needs to be defined after their source association
+## ActiveRecord::HasManyThroughOrderError 
 
-Doesn't work:
+`has_many :through` associations needs to be defined after their source association.
+
+The following doesn't work:
 
     has_many :tires, :through => :wheels
     has_many :wheels
@@ -11,7 +13,7 @@ It fails with a a
 
 > ActiveRecord::HasManyThroughOrderError: Cannot have a has_many :through association 'Ticker#indices' which goes through 'Ticker#index_components' before the through association is defined.
 
-Works:
+This works:
 
     has_many :wheels
     has_many :tires, :through => :wheels
