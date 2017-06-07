@@ -2,21 +2,23 @@
 
 ## ActiveRecord::HasManyThroughOrderError 
 
-`has_many :through` associations needs to be defined after their source association.
-
-The following doesn't work:
-
-    has_many :tires, :through => :wheels
-    has_many :wheels
-
-It fails with a a
-
 > ActiveRecord::HasManyThroughOrderError: Cannot have a has_many :through association 'Ticker#indices' which goes through 'Ticker#index_components' before the through association is defined.
 
-This works:
+### Solution
 
-    has_many :wheels
-    has_many :tires, :through => :wheels
+`has_many :through` associations needs to be defined after their source association. So for all places where you have associations defined like
+
+    class Car < ApplicationRecord
+      has_many :tires, :through => :wheels
+      has_many :wheels
+    end
+
+swap the associations around so they become
+
+    class Car < ApplicationRecord
+      has_many :wheels
+      has_many :tires, :through => :wheels
+    end
 
 ## `render :text` is now `render :plain`
 
