@@ -35,6 +35,28 @@ Works:
 
 # 4.2 → 5.0
 
+## database default values of an attribute stops working after the upgrade
+
+### example `BookingEvent`
+
+default value for spam is true
+
+`self def.default_scope { where(:spam => false) }`
+
+`BookingEvent.new.spam? = `false`
+
+### Solution
+
+Don't use default scopes.
+Else ensure that new instances are created with the proper values. 
+
+> The default_scope is also applied while creating/building a record. It is not applied while updating a record.
+
+### References
+
+* http://api.rubyonrails.org/classes/ActiveRecord/Scoping/Default/ClassMethods.html
+
+
 ## Undefined method (for ActiveRecord_AssociationRelation)
 
 > undefined method `to_sentence' for #<Index::ActiveRecord_AssociationRelation:0x007fbf5712a930>
@@ -42,7 +64,6 @@ Works:
 Looks like Associations no longer are Arrays, and/or `to_sentence` is no longer mixed into AssociationRelation. The simple solution is to simple convert the relation to an array:
 
     virtual_portfolio.indices.display_order.to_a.to_sentence
-
 
 ## Attempting to generate a URL from non-sanitized request parameters!
 
