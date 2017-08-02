@@ -43,7 +43,7 @@ default value for spam is true
 
 `self def.default_scope { where(:spam => false) }`
 
-`BookingEvent.new.spam? = `false`
+`BookingEvent.new.spam?` = `false`
 
 ### Solution
 
