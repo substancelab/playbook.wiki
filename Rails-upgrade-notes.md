@@ -1,3 +1,10 @@
+This page contains a bunch of issues we've run into when upgrading Rails applications and how to fix them. For the most part each issue contain a findable error message or code snippet.
+
+# Useful tools
+
+* [Synvert](https://github.com/xinminlabs/synvert): Automatically apply common syntax changes to an entire project.
+
+
 # 5.0 → 5.1
 
 ## ActiveRecord::HasManyThroughOrderError 
