@@ -42,6 +42,15 @@ Works:
 
 # 4.2 → 5.0
 
+## `params#to_hash`
+
+If you are sending `to_hash` to the `params` object anywhere, it'd likely need to be changed to `to_unsafe_hash`:
+
+> DEPRECATION WARNING: #to_hash unexpectedly ignores parameter filtering, and will change to enforce it in Rails 5.1. Enable `raise_on_unfiltered_parameters` to respect parameter filtering, which is the default in new applications. For the existing deprecated behaviour, call #to_unsafe_h instead.
+
+This ensures that all parameters are included in the returned hash instead of just the permitted ones.
+
+
 ## database default values of an attribute stops working after the upgrade
 
 ### example `BookingEvent`
