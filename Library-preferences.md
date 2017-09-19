@@ -12,9 +12,17 @@
 
 * [Pundit](https://github.com/elabs/pundit)
 
+## Factories
+
+* [FactoryGirl](https://github.com/thoughtbot/factory_girl)
+
 ## Forms
 
 * [Simple Form](https://github.com/plataformatec/simple_form)
+
+## Pagination
+
+* [Kaminari](https://github.com/kaminari/kaminari)
 
 ## Templating
 
