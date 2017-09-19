@@ -1,8 +1,16 @@
 # Rails apps
 
+## Authentication
+
+* [Devise](https://github.com/plataformatec/devise)
+
 ## Authorization
 
 * [Pundit](https://github.com/elabs/pundit)
+
+## Forms
+
+* [Simple Form](https://github.com/plataformatec/simple_form)
 
 ## Templating
 
