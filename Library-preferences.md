@@ -19,3 +19,7 @@
 ## Templating
 
 * Slim via [slim-rails](https://github.com/slim-template/slim-rails)
+
+## Testing
+
+* RSpec via [rspec-rails](https://github.com/rspec/rspec-rails)
