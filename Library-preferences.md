@@ -1,5 +1,9 @@
 # Rails apps
 
+## Admin UI
+
+* [Administrate](https://github.com/thoughtbot/administrate)
+
 ## Authentication
 
 * [Devise](https://github.com/plataformatec/devise)
