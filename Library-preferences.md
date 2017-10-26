@@ -14,7 +14,7 @@
 
 ## Factories
 
-* [FactoryGirl](https://github.com/thoughtbot/factory_girl)
+* [FactoryBot](https://github.com/thoughtbot/factory_bot)
 
 ## Forms
 
