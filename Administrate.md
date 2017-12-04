@@ -1,6 +1,6 @@
 We use https://github.com/thoughtbot/administrate as the admin-UI for most our apps. This is a collection of common customisation we've made.
 
-## Add a default sort order
+## Add a default sort order to dashboard
 
 You want to order resources on the dashboard index by some field by default, yet leave it up to the user to change the sort order by clicking column headers.
 
