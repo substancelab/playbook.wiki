@@ -28,3 +28,22 @@ module Admin
 end
 ```
 
+## Sort an association dropdown
+
+If you want to ensure the contents of the dropdown in a `Field::BelongsTo` or `Field::HasMany` is in a consistent order without adding a `default_scope`, you need to generate a custom field:
+
+    rails g administrate:field City
+ 
+Customize `CityField` as a subclass of `Administrate::Field::BelongsTo`:
+
+    class CityField < Administrate::Field::BelongsTo
+      ...
+      private
+
+      def candidate_resources
+        super.order(:name)
+      end
+      ...
+    end
+
+Update `app/views/fields/city_field/_form.html.erb` to render a collection instead of a text field by copying the contents of `fields/belongs_to/_form.html.erb` from Administrate (or modify by hand).
