@@ -114,24 +114,6 @@ Dont use array mutating methods directly on ActiveRecord relations, as they are 
 
 * http://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-0-to-rails-4-1
 
-# 3.2 → 4.0
-
-## `match ... :via =>` in routes
-
-If you have any `:via` options in your routes ala
-
-    match "P/:id/:secret",
-      :to => 'amnesia#reset_password',
-      :via => [:get, :post]
-
-they need to be rewritten as 2 explicit routes:
-
-    get "P/:id/:secret",
-      :to => 'amnesia#reset_password',
-    post "P/:id/:secret",
-      :to => 'amnesia#reset_password',
-
-Note that this is a silent failure unless you have routing specs to cover this.
 
 # 3.1 → 3.2
 
