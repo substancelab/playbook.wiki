@@ -7,7 +7,7 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 # 5.0 → 5.1
 
-## Xhr requests in rspec
+## Xhr request failures in rspec
 
 >  super: no superclass method `xhr' for #<RSpec::ExampleGroups:SomeController::WhenNotLoggedIn::HandlingGETTerms:0x007f8766c19540>
 
