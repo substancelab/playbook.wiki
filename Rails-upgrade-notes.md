@@ -7,6 +7,14 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 # 5.0 → 5.1
 
+## xhr GET
+
+>  super: no superclass method `xhr' for #<RSpec::ExampleGroups:SomeController::WhenNotLoggedIn::HandlingGETTerms:0x007f8766c19540>
+
+### Solution
+
+`xhr :action` in specs, need to be changed to, for example, `get :action, :xhr => true` 
+
 ## ActiveRecord::HasManyThroughOrderError 
 
 > ActiveRecord::HasManyThroughOrderError: Cannot have a has_many :through association 'Ticker#indices' which goes through 'Ticker#index_components' before the through association is defined.
