@@ -13,7 +13,8 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 ### Solution
 
-`xhr :action` in specs, need to be changed to, for example, `get :action, :xhr => true` 
+`xhr :action` in specs doesn't work anymore.
+Change to, for example, `get :action, :xhr => true` 
 
 ## ActiveRecord::HasManyThroughOrderError 
 
