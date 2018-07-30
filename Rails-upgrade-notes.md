@@ -8,11 +8,32 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 ## Scope name already defined by ActiveRecord::Relation
 
-`You tried to define a scope named "index" on the model "Ticker", but ActiveRecord::Relation already defined an instance method with the same name.`
+ActiveRecord::Relation defines a bunch of methods on associations, among others an `#index` so that one can say 
+
+    model.tickers.index(ticker)
+
+to find the position of `ticker` in the list of `index.tickers` (ie 0 if `ticker` is the first record).
+
+However, if you also define a `scope` with that name:
+    
+    scope :is_index, -> { where(:kind => INDEX) }
+
+to return all records where `kind == "INDEX"` that results in
+
+    index.tickers.index(ticker)
+
+being ambigious, because it would no longer return the position but rather another list of records.
+
+Prior to Rails 5.2 we've been able to clobber the `ActiveRecord::Relation#index` method, but starting with Rails 5.2, `scope` checks for name clashes:
+
+    > You tried to define a scope named "index" on the model "Ticker", but ActiveRecord::Relation
+    > already defined an instance method with the same name.
 
 ### Solution
 
-?
+Rename the scope to something that doesn't clash. In the above case we went for
+
+    scope :is_index, -> { where(:kind => INDEX) }
 
 ## Delayed:Job deserialization
 
