@@ -20,7 +20,7 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 ### Solution
 
-?
+Don't serialize "rich" objects (ie objects like full `ActiveRecord::Base` instances) - only pass simple, Ruby instances like `String`, `Integer` etc, which we can reliably deserialize.
 
 # 5.0 → 5.1
 
