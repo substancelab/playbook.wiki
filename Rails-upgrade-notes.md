@@ -6,6 +6,8 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 # 5.1 → 5.2
 
+* [Official guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-5-1-to-rails-5-2)
+
 ## Scope name already defined by ActiveRecord::Relation
 
 ActiveRecord::Relation defines a bunch of methods on associations, among others an `#index` so that one can say 
