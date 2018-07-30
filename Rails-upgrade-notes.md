@@ -29,6 +29,15 @@ Prior to Rails 5.2 we've been able to clobber the `ActiveRecord::Relation#index`
     > You tried to define a scope named "index" on the model "Ticker", but ActiveRecord::Relation
     > already defined an instance method with the same name.
 
+The list of instance methods that are defined like this by ActiveRecord::Relation is
+
+    delegate :to_xml, :encode_with, :length, :each, :uniq, :join,
+             :[], :&, :|, :+, :-, :sample, :reverse, :rotate, :compact, :in_groups, :in_groups_of,
+             :to_sentence, :to_formatted_s, :as_json,
+             :shuffle, :split, :slice, :index, :rindex, to: :records
+
+(from https://github.com/rails/rails/blob/master/activerecord/lib/active_record/relation/delegation.rb#L41).
+
 ### Solution
 
 Rename the scope to something that doesn't clash. In the above case we went for
