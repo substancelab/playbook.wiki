@@ -4,6 +4,23 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 * [Synvert](https://github.com/xinminlabs/synvert): Automatically apply common syntax changes to an entire project.
 
+# 5.1 → 5.2
+
+## Scope name already defined by ActiveRecord::Relation
+
+`You tried to define a scope named "index" on the model "Ticker", but ActiveRecord::Relation already defined an instance method with the same name.`
+
+### Solution
+
+?
+
+## Delayed:Job deserialization
+
+> Delayed::DeserializationError: Job failed to load: undefined method `allocate' for "ActiveModel::Attribute::FromDatabase":String
+
+### Solution
+
+?
 
 # 5.0 → 5.1
 
