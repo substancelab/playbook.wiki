@@ -161,6 +161,8 @@ Instead, be explicit about the params you actually allow, for example:
 
 # 4.0 → 4.1
 
+* [Official Upgrade Guide](http://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-0-to-rails-4-1)
+
 ## Undefined method `shift` (for ActiveRecord::Relation)
 
 > undefined method `shift' for #<Movie::ActiveRecord_AssociationRelation:0x00000114e49e30>
@@ -168,10 +170,6 @@ Instead, be explicit about the params you actually allow, for example:
 ### Solution
 
 Dont use array mutating methods directly on ActiveRecord relations, as they are not allowed anymore. This also includes `map!`, `delete_if`, `compact!` and similar methods. If needed, convert them to arrays first (`.to_a`)
-
-### References
-
-* http://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-0-to-rails-4-1
 
 
 # 3.1 → 3.2
