@@ -16,6 +16,11 @@
 
 * [FactoryBot](https://github.com/thoughtbot/factory_bot)
 
+## File Uploads
+
+* ActiveStorage
+* To investigate: [Shrine](https://shrinerb.com/)
+
 ## Forms
 
 * [Simple Form](https://github.com/plataformatec/simple_form)
