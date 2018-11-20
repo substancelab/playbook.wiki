@@ -56,6 +56,17 @@ Don't serialize "rich" objects (ie objects like full `ActiveRecord::Base` instan
 
 # 5.0 → 5.1
 
+## Conditional validations passed as string
+
+> ActiveSupport::DeprecationException: DEPRECATION WARNING: Passing string to be evaluated in :if and :unless conditional options is deprecated and will be removed in Rails 5.2 without replacement. Pass a symbol for an instance method, or a lambda, proc or block, instead
+
+### Solution 
+
+Pass the conditional as a lambda or block instead
+
+From: `validates :some_attribute, :presence => true, :if => "person_identifier.nil?"`
+To: `validates :some_attribute, :presence => true, :if => lambda { person_identifier.nil? }`
+
 ## Optional associations fails in specs
 
 > ActiveRecord::RecordInvalid: Validation failed: Some association must exist
