@@ -18,7 +18,7 @@ to find the position of `ticker` in the list of `index.tickers` (ie 0 if `ticker
 
 However, if you also define a `scope` with that name:
     
-    scope :is_index, -> { where(:kind => INDEX) }
+    scope :index, -> { where(:kind => INDEX) }
 
 to return all records where `kind == "INDEX"` that results in
 
