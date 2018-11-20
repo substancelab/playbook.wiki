@@ -56,6 +56,15 @@ Don't serialize "rich" objects (ie objects like full `ActiveRecord::Base` instan
 
 # 5.0 → 5.1
 
+## Optional associations fails in specs
+
+> ActiveRecord::RecordInvalid: Validation failed: Some association must exist
+
+### Solution
+
+Optional `belongs_to` associations must be declared as such.
+Example: `belongs_to :some_association, :optional => true`
+
 ## Xhr request failures in rspec
 
 >  super: no superclass method `xhr' for #<RSpec::ExampleGroups:SomeController::WhenNotLoggedIn::HandlingGETTerms:0x007f8766c19540>
