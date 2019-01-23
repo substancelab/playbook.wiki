@@ -25,6 +25,10 @@
 
 * [Simple Form](https://github.com/plataformatec/simple_form)
 
+## HTTP requests
+
+* [Restclient](https://github.com/rest-client/rest-client)
+
 ## Pagination
 
 * [Kaminari](https://github.com/kaminari/kaminari)
