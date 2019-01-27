@@ -178,6 +178,9 @@ Instead, be explicit about the params you actually allow, for example:
 
 * http://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#actioncontroller-parameters-no-longer-inherits-from-hashwithindifferentaccess
 
+# 4.1 → 4.2
+
+* [Official upgrade guide](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-1-to-rails-4-2)
 
 # 4.0 → 4.1
 
