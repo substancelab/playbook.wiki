@@ -121,6 +121,8 @@ Works:
 
 # 4.2 → 5.0
 
+* [Official Guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-2-to-rails-5-0)
+
 ## `params#to_hash`
 
 If you are sending `to_hash` to the `params` object anywhere, it'd likely need to be changed to `to_unsafe_hash`:
