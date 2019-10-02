@@ -4,6 +4,10 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 * [Synvert](https://github.com/xinminlabs/synvert): Automatically apply common syntax changes to an entire project.
 
+# 5.2 → 6.0
+
+* [Official guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-5-2-to-rails-6-0)
+
 # 5.1 → 5.2
 
 * [Official guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-5-1-to-rails-5-2)
