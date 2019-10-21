@@ -188,10 +188,12 @@ Instead, be explicit about the params you actually allow, for example:
 # 4.1 → 4.2
 
 * [Official upgrade guide](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-1-to-rails-4-2)
+* [Railsdiff](http://railsdiff.org/4.1.16/4.2.11.1)
 
 # 4.0 → 4.1
 
 * [Official Upgrade Guide](http://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-0-to-rails-4-1)
+* [Railsdiff](http://railsdiff.org/4.0.13/4.1.16)
 
 ## Undefined method `shift` (for ActiveRecord::Relation)
 
