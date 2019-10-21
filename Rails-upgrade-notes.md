@@ -6,7 +6,7 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 2. Run the test suite and make sure there are no deprecation warnings. If there are any, they should be fixed, preferably in separate steps/pull requests.
 3. Upgrade `rails` gem to the most recent version in the next line. Ie if the project is currently on 4.1.16, lock it to 4.2.11.1. You can find the newest versions on https://rubygems.org/gems/rails/versions. If this is blocked by other incompatible gems, abort and go update each of those gems in a separate branch.
 4. If [synvert](http://xinminlabs.github.io/synvert/) has a [snippet](https://github.com/xinminlabs/synvert-snippets/tree/master/lib/rails) for your particular upgrade, run it now. Ie going from Rails 4.1 to 4.2: `synvert --run rails/upgrade_4_1_to_4_2`.
-5. Get a list of all changes to default files and new default files from [RailsDiff](http://railsdiff.org) for your particular upgrade. Go through them one by one, merging the changes into your existing files.
+5. Get a list of all changes to default files and new default files from [RailsDiff](http://railsdiff.org) for your particular upgrade. Go through them one by one, merging the changes into your existing files. You might be able to automate this using `rake rails:update`/`rails app:update` making sure to not overwrite existing files.
 6. Consult the [official upgrade guides](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html) for your particular upgrade. Go through each change, making the applicable changes.
 7. Consult the known issues we've encountered for your particular upgrade below. Go through each change, making the applicable changes.
 8. Done?
