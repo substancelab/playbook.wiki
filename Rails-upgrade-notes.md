@@ -2,12 +2,13 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 # Useful tools
 
+* [RailsDiff](http://railsdiff.org/): Show changes in the default generated files, these changes will usually have to be manually merged.
 * [Synvert](https://github.com/xinminlabs/synvert): Automatically apply common syntax changes to an entire project.
 
 # 5.2 → 6.0
 
 * [Official guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-5-2-to-rails-6-0)
-* [Rails Diff](http://railsdiff.org/5.2.3/6.0.0)
+* [RailsDiff](http://railsdiff.org/5.2.3/6.0.0)
 
 # 5.1 → 5.2
 
@@ -188,12 +189,12 @@ Instead, be explicit about the params you actually allow, for example:
 # 4.1 → 4.2
 
 * [Official upgrade guide](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-1-to-rails-4-2)
-* [Railsdiff](http://railsdiff.org/4.1.16/4.2.11.1)
+* [RailsDiff](http://railsdiff.org/4.1.16/4.2.11.1)
 
 # 4.0 → 4.1
 
 * [Official Upgrade Guide](http://guides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-4-0-to-rails-4-1)
-* [Railsdiff](http://railsdiff.org/4.0.13/4.1.16)
+* [RailsDiff](http://railsdiff.org/4.0.13/4.1.16)
 
 ## Undefined method `shift` (for ActiveRecord::Relation)
 
