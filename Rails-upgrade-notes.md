@@ -21,6 +21,19 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 * [Official guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-5-2-to-rails-6-0)
 * [RailsDiff](http://railsdiff.org/5.2.3/6.0.0)
 
+## `ArgumentError` when calling `render :partial => "foo"`
+
+```
+ArgumentError: wrong number of arguments (given 2, expected 1)
+.../gems/actionview-6.0.1/lib/action_view/template.rb:315:in `compile'
+```
+
+### Solution
+
+Upgrade rspec-rails to at least 4.0, using the beta versions if necessary.
+
+
+
 # 5.1 → 5.2
 
 * [Official guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-5-1-to-rails-5-2)
@@ -268,7 +281,6 @@ This isn't quite the same behavior, though.
 ### Solution
 
 Upgrade prototype-rails to ~> 3.2.1.
-
 
 # 2.x → 3.x
 
