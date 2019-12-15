@@ -31,9 +31,13 @@ ArgumentError: wrong number of arguments (given 2, expected 1)
 
 ### Solution
 
-Upgrade rspec-rails to at least 4.0, using the beta versions if necessary.
+Upgrade rspec-rails to at least 4.0, using the beta versions if necessary:
 
+In Gemfile:
 
+```
+gem "rspec-rails", :github => "rspec/rspec-rails", :tag => "v4.0.0.beta3"
+```
 
 # 5.1 → 5.2
 
