@@ -22,6 +22,13 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 * [Official guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-5-2-to-rails-6-0)
 * [RailsDiff](http://railsdiff.org/5.2.3/6.0.0)
 
+## `Sprockets::ArgumentError: link_directory argument must be a directory`
+
+This is supposedly a side effect of upgrading [Sprockets](https://github.com/rails/sprockets) to v4. Some manifest file, probably at `app/assets/config/manifest.js` is pointing at a non-existing folder.
+
+If you're still using Sprockets for those kinds of assets, update the folder reference to the location of your assets, otherwise just remove the line.
+
+
 ## `ArgumentError` when calling `render :partial => "foo"`
 
 ```
