@@ -93,8 +93,7 @@ class UpdateActionMailboxInboundEmails < ActiveRecord::Migration[6.0]
     add_column(
       :action_mailbox_inbound_emails,
       :message_checksum,
-      :string,
-      :null => false
+      :string
     )
     add_index(
       :action_mailbox_inbound_emails,
@@ -105,7 +104,6 @@ class UpdateActionMailboxInboundEmails < ActiveRecord::Migration[6.0]
   end
 end
 ```
-
 
 # 5.1 → 5.2
 
