@@ -46,6 +46,67 @@ In Gemfile:
 gem "rspec-rails", :github => "rspec/rspec-rails", :tag => "v4.0.0.beta3"
 ```
 
+## `ActiveModel::UnknownAttributeError` when using ActionMailbox
+
+```
+ActiveModel::UnknownAttributeError:
+  unknown attribute 'message_checksum' for ActionMailbox::InboundEmail.
+```
+
+You probably have an old database schema `action_mailbox_inbound_emails`. The table should look like
+
+```
+  create_table "action_mailbox_inbound_emails", force: :cascade do |t|
+    t.integer "status", default: 0, null: false
+    t.string "message_id", null: false
+    t.string "message_checksum", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["message_id", "message_checksum"], name: "index_action_mailbox_inbound_emails_uniqueness", unique: true
+  end
+```
+
+### Solution
+
+Construct a new migration to bring your schema up to date. In the case where the current schema is
+
+```
+  create_table "action_mailbox_inbound_emails", force: :cascade do |t|
+    t.integer "status", default: 0, null: false
+    t.string "message_id"
+    t.datetime "created_at", precision: 6
+    t.datetime "updated_at", precision: 6
+  end
+```
+
+the resulting migration should look something like
+
+```
+# frozen_string_literal: true
+
+class UpdateActionMailboxInboundEmails < ActiveRecord::Migration[6.0]
+  def change
+    change_column_null(
+      :action_mailbox_inbound_emails,
+      :message_id, false
+    )
+    add_column(
+      :action_mailbox_inbound_emails,
+      :message_checksum,
+      :string,
+      :null => false
+    )
+    add_index(
+      :action_mailbox_inbound_emails,
+      [:message_id, :message_checksum],
+      :name => "index_action_mailbox_inbound_emails_uniqueness",
+      :unique => true
+    )
+  end
+end
+```
+
+
 # 5.1 → 5.2
 
 * [Official guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-5-1-to-rails-5-2)
