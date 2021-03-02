@@ -33,6 +33,10 @@
 
 * [Kaminari](https://github.com/kaminari/kaminari)
 
+## Phone number parsing
+
+* [TelephoneNumber](https://github.com/mobi/telephone_number)
+
 ## Templating
 
 * Slim via [slim-rails](https://github.com/slim-template/slim-rails)
