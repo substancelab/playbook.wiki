@@ -17,6 +17,18 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 * [RailsDiff](http://railsdiff.org/): Show changes in the default generated files, these changes will usually have to be manually merged.
 * [Synvert](https://github.com/xinminlabs/synvert): Automatically apply common syntax changes to an entire project.
 
+# 6.1 → 7.0
+
+## `undefined method `assets' for #<Rails::Application::Configuration:0x000000013af16f18
+
+If you get an error message on startup resembling
+
+   NoMethodError: undefined method `assets' for #<Rails::Application::Configuration:0x000000013af16f18 ...>
+
+you need to add `sprockets-rails` to the Gemfile.
+
+See https://github.com/rails/rails/issues/43793 for details.
+
 # 5.2 → 6.0
 
 * [Official guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-5-2-to-rails-6-0)
