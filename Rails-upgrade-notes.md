@@ -29,6 +29,24 @@ you need to add `sprockets-rails` to the Gemfile.
 
 See https://github.com/rails/rails/issues/43793 for details.
 
+# 6.0 → 6.1
+
+## `undefined method `add_template_helper' for NotificationsMailer:Class`
+
+`#add_template_helper` was [deleted in Rails 6.1](https://github.com/rails/rails/commit/cb3b37b37975ceb1d38bec9f02305ff5c14ba8e9) (supposedly it was private), resulting in:
+
+    NoMethodError: undefined method `add_template_helper' for NotificationsMailer:Class
+
+Replace
+
+    add_template_helper EmailHelpers
+
+with
+
+    helper EmailHelpers
+
+
+
 # 5.2 → 6.0
 
 * [Official guide](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html#upgrading-from-rails-5-2-to-rails-6-0)
