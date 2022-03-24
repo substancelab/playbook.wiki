@@ -23,7 +23,7 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 If you get an error message on startup resembling
 
-   NoMethodError: undefined method 'assets' for #<Rails::Application::Configuration:0x000000013af16f18 ...>
+    NoMethodError: undefined method 'assets' for #<Rails::Application::Configuration:0x000000013af16f18 ...>
 
 you need to add `sprockets-rails` to the Gemfile.
 
