@@ -7,6 +7,7 @@
 ## Authentication
 
 * [Devise](https://github.com/plataformatec/devise)
+* Investigating [Rodauth](https://github.com/jeremyevans/rodauth)
 
 ## Authorization
 
