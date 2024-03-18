@@ -11,8 +11,9 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 7. Consult the [official upgrade guides](https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html) for your particular upgrade. Go through each change, making the applicable changes.
 8. Consult the known issues we've encountered for your particular upgrade below. Go through each change, making the applicable changes.
 9. Run the test suite again, everything should be green.
-10. Restart the application and go through the most important flows, veriyfing they still work.
-11. Done?
+10. Fix any deprecation warnings that might have appeared.
+11. Restart the application and go through the most important flows, veriyfing they still work.
+12. Done?
  
 # Useful tools
 
