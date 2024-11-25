@@ -32,6 +32,23 @@ you need to add `sprockets-rails` to the Gemfile.
 
 See https://github.com/rails/rails/issues/43793 for details.
 
+## `uninitialized constant SoAndSo (NameError)`
+
+If you get error messages running any rails command (like `rails console` or `rake` etc) coming from `config/initializers` like the following:
+
+```
+$ rails console
+~/eventzonen/config/initializers/saas_ramp.rb:12:in `<main>': uninitialized constant SubscriptionTransaction (NameError)
+
+SubscriptionTransaction.send(
+^^^^^^^^^^^^^^^^^^^^^^^
+	from ~/.rvm/gems/ruby-3.3.1@bundler/gems/railties-7.0.8.6/lib/rails/engine.rb:667:in `load'
+	from ~/.rvm/gems/ruby-3.3.1@bundler/gems/railties-7.0.8.6/lib/rails/engine.rb:667:in `block in load_config_initializer'
+```
+
+you probably need to wrap the given sections in `Rails.application.config.to_prepare` blocks. See https://guides.rubyonrails.org/v7.0/autoloading_and_reloading_constants.html#autoloading-when-the-application-boots for details on how autoloading works during application boot.
+
+
 # 6.0 → 6.1
 
 ## `undefined method `add_template_helper' for NotificationsMailer:Class`
