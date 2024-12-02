@@ -35,7 +35,8 @@ Remember to change the equal sign to a dash if you see double inputs:
 
   `- form.fields_for(:something) do |nested_form|`
 
-Why? I really haven't been able to tell yet. Worth looking into.
+It could be related to the output of blocks, more info:
+https://stackoverflow.com/q/27746311
 
 # 6.1 → 7.0
 
