@@ -24,7 +24,8 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 
 ## Cache template error: `undefined method 'capture' for an instance of String` on Haml templates
 
-This is probably due to an old version of the `haml` gem. Upgrade to version 6 or above.
+When using `cache` methods in templates, and you see a similar error, then this is probably due to an old version of the `haml` gem.
+Upgrade to version 6 or above.
 
 ## Double output of simple forms nested input fields
 
