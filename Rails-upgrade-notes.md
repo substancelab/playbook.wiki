@@ -20,6 +20,19 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 * [RailsDiff](http://railsdiff.org/): Show changes in the default generated files, these changes will usually have to be manually merged.
 * [Synvert](https://github.com/xinminlabs/synvert): Automatically apply common syntax changes to an entire project.
 
+# 7.0 → 7.2
+
+## Double output of simple forms nested input fields
+
+When making nested fields for simple form - something like: 
+  `= form.fields_for(:something) do |nested_form|`
+
+Remember to change the equal sign to a dash if you see double inputs: 
+
+  `- form.fields_for(:something) do |nested_form|`
+
+Why? I really haven't been able to tell yet. Worth looking into.
+
 # 6.1 → 7.0
 
 ## `undefined method 'assets' for #<Rails::Application::Configuration:0x000000013af16f18`
