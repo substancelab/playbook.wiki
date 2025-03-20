@@ -7,7 +7,7 @@
 ## Authentication
 
 * [Devise](https://github.com/plataformatec/devise)
-* Investigating [Authentication Zero](https://github.com/lazaronixon/authentication-zero)
+* Investigating Rails generators
 
 ## Authorization
 
