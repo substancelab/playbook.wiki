@@ -38,9 +38,14 @@
 
 * [TelephoneNumber](https://github.com/mobi/telephone_number)
 
+## State Machines
+
+* Manually until it gets intolerable
+* [state_machines](https://github.com/state-machines/state_machines)
+
 ## Templating
 
-* Slim via [slim-rails](https://github.com/slim-template/slim-rails)
+* ERB and [ViewComponents](https://viewcomponent.org/)
 
 ## Testing
 
