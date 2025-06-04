@@ -67,6 +67,19 @@ SubscriptionTransaction.send(
 
 you probably need to wrap the given sections in `Rails.application.config.to_prepare` blocks. See https://guides.rubyonrails.org/v7.0/autoloading_and_reloading_constants.html#autoloading-when-the-application-boots for details on how autoloading works during application boot.
 
+# 6.1.6 → 6.1.7.10
+
+## `uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger`
+
+`Logger` seemingly isn't loaded during application boot. Supposedly some gem has dropped its dependency and Rails relied on that dependency.
+
+Add to `config/boot.rb`:
+
+```
+require "logger" # Explicitly require logger because Rails itself doesn't
+```
+
+* https://stackoverflow.com/questions/79360526/uninitialized-constant-activesupportloggerthreadsafelevellogger-nameerror
 
 # 6.0 → 6.1
 
