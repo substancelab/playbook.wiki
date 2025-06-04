@@ -81,6 +81,30 @@ require "logger" # Explicitly require logger because Rails itself doesn't
 
 * https://stackoverflow.com/questions/79360526/uninitialized-constant-activesupportloggerthreadsafelevellogger-nameerror
 
+## `Psych::DisallowedClass: Tried to load unspecified class: Date`
+
+YAML doesn't allow loading `Date` classes by default. See the list of default [permitted_classes](https://www.rubydoc.info/stdlib/psych/Psych.safe_load) in Psych (the YAML parser used by Ruby).
+
+```
+YAML.load({:foo => Date.today}.to_yaml)
+`find': Tried to load unspecified class: Date (Psych::DisallowedClass)
+```
+
+If you have a serialized attribute in which you want to serialize `Date` objects, add `Date` as an allowed class:
+
+```
+# Allow YAML serialized columns to contain "unsafe" classes.
+config.active_record.yaml_column_permitted_classes = [Date]
+```
+
+alternatively allow objects of any class to be serialized:
+
+```
+# Allow YAML serialized columns to contain anything, including unsafe classes, which might result in arbitrary code being executed.
+config.active_record.use_yaml_unsafe_load = true
+```
+
+
 # 6.0 → 6.1
 
 ## `undefined method `add_template_helper' for NotificationsMailer:Class`
