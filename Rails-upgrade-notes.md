@@ -20,6 +20,31 @@ This page contains a bunch of issues we've run into when upgrading Rails applica
 * [RailsDiff](http://railsdiff.org/): Show changes in the default generated files, these changes will usually have to be manually merged.
 * [Synvert](https://github.com/xinminlabs/synvert): Automatically apply common syntax changes to an entire project.
 
+# 7.2 → 8.0
+
+## Workaround for Devise mappings not being loaded in specs
+
+Without a workaround which resolves the load order issue, we can get this error:
+
+```
+RuntimeError: Could not find a valid mapping for #<User id: 1 ...>
+```
+Adding this to `rails_helper.rb` (or potentially `spec_helper.rb` depending on setup):
+
+```
+ ["request", "controller", "model"].each do |type|
+    config.before(:each, :type => type) do
+      Rails.application.try(:reload_routes_unless_loaded)
+    end
+  end
+```
+Should ensure specs pass with proper mapping of users
+
+Solution and discussion to be found here:
+[heartcombo/devise#5774](https://github.com/heartcombo/devise/issues/5774)
+
+Hopefully this will be fixed in a future version of Devise.
+
 # 7.0 → 7.2
 
 ## Cache template error: `undefined method 'capture' for an instance of String` on Haml templates
